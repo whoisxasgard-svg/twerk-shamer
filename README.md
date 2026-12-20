@@ -16,9 +16,9 @@
 ./gradlew build
 ```
 
-Готовый jar лежит в `build/libs/` (файл без `-sources`). Нужна JDK 17 (Gradle 7.5.1 не поддерживает более новые).
+Готовый jar лежит в `build/libs/` (файл без `-sources`). Нужна JDK 21.
 
 ## Заметки
 
-- Версии `minecraft_version`, `feather_mappings` и `loader_version` в `gradle.properties` проверьте на https://ornithemc.net/develop.
+- Версии `minecraft_version`, `feather_build` и `loader_version` в `gradle.properties` проверьте на https://ornithemc.net/develop.
 - Сирена генерируется кодом и играет через Java Sound, поэтому ползунок громкости Minecraft на неё не влияет (`SIREN_VOLUME` в Config).
