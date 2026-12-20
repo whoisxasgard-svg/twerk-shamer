@@ -5,17 +5,16 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - run: |
-          MT=https://meta.ornithemc.net/v3/versions
+          c() { curl -sL -w ' [%{http_code}]' "$1" | tr -d '\r\n' | tr -s ' ' | cut -c1-260; }
           out=""
           add() { out="$out$1%0A"; }
-          add "gens: $(curl -sL $MT/intermediary_generations | head -c 200)"
-          add "gen1 game 1.8.9: $(curl -sL $MT/gen1/game | grep -o '{[^{}]*1\.8\.9"[^{}]*}' | head -c 300)"
-          add "gen2 game 1.8.9: $(curl -sL $MT/gen2/game | grep -o '{[^{}]*1\.8\.9"[^{}]*}' | head -c 300)"
-          add "gen1 feather: $(curl -sL $MT/gen1/feather/1.8.9 | head -c 250)"
-          add "gen2 feather: $(curl -sL $MT/gen2/feather/1.8.9 | head -c 250)"
-          add "raven: $(curl -sL $MT/raven/1.8.9 | head -c 200)"
-          add "sparrow: $(curl -sL $MT/sparrow/1.8.9 | head -c 200)"
-          add "nests: $(curl -sL $MT/nests/1.8.9 | head -c 200)"
-          add "loader: $(curl -sL $MT/loader/fabric | head -c 250)"
-          add "ploceus: $(curl -sL https://maven.ornithemc.net/releases/net/ornithemc/ploceus/maven-metadata.xml | tr -d ' \n' | tail -c 350)"
+          for v in v3 v2; do
+            add "$v gens: $(c https://meta.ornithemc.net/$v/versions/intermediary_generations)"
+          done
+          add "gen1 feather: $(c https://meta.ornithemc.net/v3/versions/gen1/feather/1.8.9)"
+          add "gen2 feather: $(c https://meta.ornithemc.net/v3/versions/gen2/feather/1.8.9)"
+          add "raven: $(c https://meta.ornithemc.net/v3/versions/raven/1.8.9)"
+          add "nests: $(c https://meta.ornithemc.net/v3/versions/nests/1.8.9)"
+          add "loader: $(c https://meta.ornithemc.net/v3/versions/loader/fabric)"
+          add "ploceus: $(c https://maven.ornithemc.net/releases/net/ornithemc/ploceus/maven-metadata.xml)"
           echo "::error title=probe::$out"
