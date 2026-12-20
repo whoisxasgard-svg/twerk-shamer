@@ -1,0 +1,20 @@
+name: probe
+on: [push]
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    steps:
+      - run: |
+          M=https://maven.ornithemc.net/releases/net/ornithemc
+          out=""
+          add() { out="$out$1%0A"; }
+          add "ploceus: $(curl -s $M/ploceus/maven-metadata.xml | grep -E '<(version|latest|release)>' | tr -d ' \n' | tail -c 400)"
+          add "loom-remap: $(curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom-remap/net.fabricmc.fabric-loom-remap.gradle.plugin/maven-metadata.xml | grep -E '<version>' | tr -d ' \n' | tail -c 300)"
+          add "feather-gen1: $(curl -s $M/feather-gen1/maven-metadata.xml | grep -o '1\.8\.9[^<]*' | tr '\n' ' ')"
+          add "feather-gen2: $(curl -s $M/feather-gen2/maven-metadata.xml | grep -o '1\.8\.9[^<]*' | tr '\n' ' ')"
+          add "feather(old): $(curl -s $M/feather/maven-metadata.xml | grep -o '1\.8\.9[^<]*' | tr '\n' ' ')"
+          add "raven-gen1: $(curl -s $M/raven-gen1/maven-metadata.xml | grep -o '1\.8\.9[^<]*' | tr '\n' ' ')"
+          add "nests-gen1: $(curl -s $M/nests-gen1/maven-metadata.xml | grep -o '1\.8\.9[^<]*' | tr '\n' ' ')"
+          add "intermediary-gen1: $(curl -s $M/calamus-intermediary-gen1/maven-metadata.xml | grep -o '1\.8\.9[^<]*' | tr '\n' ' ')"
+          add "intermediary-gen2: $(curl -s $M/calamus-intermediary-gen2/maven-metadata.xml | grep -o '1\.8\.9[^<]*' | tr '\n' ' ')"
+          echo "::error title=probe::$out"
