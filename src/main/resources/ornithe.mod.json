@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "twerk-shamer",
+  "version": "${version}",
+
+  "name": "Twerk Shamer",
+  "description": "Marks players who turn their back to you and spam-crouch: arrow + label above the head and a proximity siren.",
+  "authors": [
+    "YourNameHere"
+  ],
+  "contact": {
+  },
+
+  "license": "CC0-1.0",
+
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "dev.twerkshamer.TwerkShamer::initialize"
+    ]
+  },
+  "mixins": [
+    "twerkshamer.mixins.json"
+  ],
+
+  "depends": {
+  }
+}
